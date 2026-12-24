@@ -1,0 +1,1069 @@
+1. Objective: 
+To verify the Core Spec section of the Admin Reference Data page, including the displayed data, the upload, replace, roll back and delete operations, and the validity of the version history. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. Core Spec should be present with at least three retained versions. 
+4. A valid Core Spec file <Core_Spec_File_1> and an invalid file <Invalid_File_1> should be available as test data. 
+
+  
+Expected Result: 
+The Core Spec section should display valid data, support upload, replace, roll back and delete of versions, handle invalid input correctly, and keep a consistent version history. 
+ // Category + 
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Verify the navigation options available on the Administration page. 
+'Expected: All administration tabs should be displayed: File Explorer, Reference Data (shown as the selected tab), RAG Ingestion, CDISC Config, Integrations, Users, Standard Programs, Shared Macros, and Settings.
+   
+'Step: Verify the Core Spec section. 
+'Expected: The section should display the name "Core Spec", status badge as "present" (green badge; or other possible status values such as "not built"/"missing" when absent), the description "All-domain standard mapping spec (core_spec.xlsx)." (per US 128: "CDISC + Gilead Standard specification maintained by GCDS"), the storage path (e.g., "specs/core_spec.xlsx"), file size (e.g., "3.4 MB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of Core Spec as mentioned in US 128.
+'Expected: Core Spec should be categorized as "Standard" as defined in US 128.
+  
+'Step: Verify the Versions section of Core Spec. 
+'Expected: An optional label input field ("Version label for next upload (e.g. 2026.1)") and a version history table should be displayed with the columns Version, Label, Created, and By. Each version row should have a "Roll back" button and a red delete (trash) icon.
+  
+'Step: Verify the data in the version history table. 
+'Expected: Versions should be listed from latest to oldest. 
+Each version should have a unique identifier in a consistent format, a label, a valid created date and time, and the user who uploaded it. 
+No value should be blank. 
+  
+'Step: Enter a version label <Label_1> and replace the Core Spec using <Core_Spec_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the Core Spec section and the version history after the upload. 
+'Expected: The Core Spec details should be updated to the new file. 
+A new version should be added at the top with the entered label, the current date and time and the logged-in user. 
+Existing versions should remain unchanged. 
+  
+'Step: Replace the Core Spec using a valid file without entering a label. 
+'Expected: The upload should be successful as the label is optional and a new version should be added with a default label. 
+  
+'Step: Replace the Core Spec using an unsupported file type <Invalid_File_1>. 
+'Expected: The upload should be rejected with a error message and the Core Spec and version history should remain unchanged. 
+  
+'Step: Roll back to an older version. 
+'Expected: The selected version should become the active Core Spec after confirmation 
+The Core Spec details should match the selected version and all versions should still be retained. 
+  
+'Step: Delete an older version that is not active and confirm the action. 
+'Expected: The version should be removed from the history and the active Core Spec should remain unchanged. 
+  
+'Step: Delete the active version. 
+'Expected: The action should be completed and the active spec version should be deleted. 
+
+'Step: Obtain the current Core Spec document and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping, Mapping Spec Verification).
+'Expected: The obtained Core Spec values should match the reference values used by Metadata Run Mapping, AI Mapping, and Mapping Spec Verification.
+  
+'Step: Refresh the page and verify the Core Spec section and the version history. 
+'Expected: All changes made should be retained after refresh. 
+
+
+2. Objective: 
+To verify the Rule Library and CORE Catalogue section of the Admin Reference Data page, including the displayed serving details, the upload of new versions, the handling of invalid input and the use of the active version by builds. 
+  
+Requirement ID: 
+SDTM-159 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. The Rule Library and CORE Catalogue should be available  
+4. A valid rule library file <Rule_File_1> and an invalid file <Invalid_File_1> should be available as test data. 
+5. A study in which a build or Auto-Build can be run should be available. 
+
+  
+Expected Result: 
+The section should display valid serving details, create a new retained and active version on each valid upload without changing earlier versions, reject invalid input, and be used correctly by builds. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Verify the Rule Library and CORE Catalogue section. 
+'Expected: The section should display its name "Rule Library & CORE Catalogue", status badge "packaged baseline" (light blue badge), the files "RULE_ID_LIST.json · RULE_CONDITIONS_EXPRESSIONS.json · rule_catalogue.json", description stating "the deterministic rules, IF/THEN conditions and per-variable CORE assignments the build, Auto-Build and generated programs read. Uploading creates a new retained version (stored centrally, so every server and every study builds against the same one within a minute) and activates it; existing versions are never changed.", an optional input field "version label (optional)", and an "Upload new version" button.
+
+'Step: Verify the document category of Rule Library & CORE Catalogue as mentioned in the test design / US 128 mapping.
+'Expected: Rule Library & CORE Catalogue should be categorized under "Standard".
+  
+'Step: Verify the serving details of the section. 
+'Expected: The details should display the number of rules, conditions, expressions and test-map rows, a fingerprint and the source file name. 
+  
+'Step: Enter a version label <Label_1> and click Upload new version, then select <Rule_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the section after the upload. 
+'Expected: The serving details should be updated to the uploaded version, including the counts, the fingerprint and the source file. 
+    
+'Step: Upload another valid file without entering a version label. 
+'Expected: The upload should be successful as the label is optional and a new version should be created.  
+    
+'Step: Try to upload an unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the serving details should remain unchanged. 
+  
+'Step: Try to upload a file with missing or incorrect content. 
+'Expected: The upload should be rejected or handled as defined, and the active version should not be corrupted. 
+  
+'Step: Click Upload new version and cancel the file selection. 
+'Expected: No upload should happen and the serving details should remain unchanged. 
+  
+'Step: Run a build or Auto-Build in a study and review the output. 
+'Expected: The build should use the active version of the rule library and the CORE catalogue, and its output should reflect the rules, conditions and expressions of that version. 
+
+'Step: Obtain the current Rule Library and CORE Catalogue files and verify that their values match the input reference used by Build, Auto-Build, and generated programs.
+'Expected: The obtained Rule Library & CORE Catalogue values should match the values used in Build, Auto-Build, and generated programs.
+  
+'Step: Refresh the page and verify the section. 
+'Expected: The latest active version details should be retained after refresh. 
+   
+   
+   3. Objective: 
+To verify the TA Spec section of the Admin Reference Data page, including the displayed data, the upload for existing and new therapeutic areas, the roll back and delete operations, and the validity of the version history. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. TA specs should be available for at least two therapeutic areas: <TA_1> with retained versions (at least two) and <TA_2> without retained versions. 
+4. A valid TA spec file <TA_Spec_File_1> and an invalid file <Invalid_File_1> should be available as test data. 
+5. A non-admin user <User_2> should be available to check access. 
+  
+Expected Result: 
+The TA Spec section should display valid data for each therapeutic area, support upload, roll back and delete of versions and specs, handle invalid input correctly, and keep a consistent version history. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the TA Spec section and verify its layout. 
+'Expected: The section should display the title "TA Spec" and description "Therapeutic-area spec (ta_spec_<ta>.xlsx). Pick the TA slug (onc, vir, ...)." (per US 128: "TA specific standard specification (e.g. oncology, virology, etc)"). Under "Add therapeutic area", there should be a TA dropdown (e.g., "Oncology (onc)"), a slug/code input field (e.g., "onc"), an optional field "Version label (optional)", and a red "Upload TA spec" button. A card should be displayed for each therapeutic area (e.g., Oncology, Virology).
+
+'Step: Verify the document category of TA Spec as mentioned in US 128.
+'Expected: TA Spec should be categorized as "Standard" as defined in US 128.
+  
+'Step: Verify the data on each therapeutic area card. 
+'Expected: Each card should display the therapeutic area badge/name (blue badge, e.g., "Oncology", "Virology"), the storage path based on its code (e.g., "specs/ta_spec_onc.xlsx", "specs/ta_spec_vir.xlsx"), the file size, and the last updated date and time in a valid format, along with a red delete (trash) icon.
+  
+'Step: Verify the version history of <TA_1>. 
+'Expected: A table with the columns Version, Label, Created and By should be displayed, listed from latest to oldest. 
+The latest version should be marked with a green "active" badge and should not have a "Roll back" option. 
+Older versions should have a "Roll back" button and a red delete (trash) icon.
+  
+'Step: Verify the version history data for consistency. 
+'Expected: Each version identifier should follow a consistent format combination of date and time. 
+  
+'Step: Open the therapeutic area dropdown and select each available option. 
+'Expected: All supported therapeutic areas should be listed. 
+The code field should be filled automatically with the code of the selected therapeutic area. 
+  
+'Step: Select <TA_1>, enter a version label <Label_1> and upload <TA_Spec_File_1> using the upload button. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the card and the version history of <TA_1> after the upload. 
+'Expected: The card details should be updated to the new file. 
+A new version should be added at the top as active with the entered label, current date and time and the logged-in user. 
+The previous active version should not be active with a Roll back and delete option. 
+Other versions should remain unchanged. 
+  
+'Step: Select <TA_2> and upload <TA_Spec_File_1> without entering a version label. 
+'Expected: The upload should be successful. 
+The card of <TA_2> should now show its first version as active with a default label as file name. 
+  
+'Step: Enter a new therapeutic area code <TA_Code_New> in the code field and upload <TA_Spec_File_1>. 
+'Expected: A new card should be created for the new therapeutic area with a path based on the entered code. While entering the new TA code it should display Therapeutic area name as Other 
+  
+'Step: Try to upload a TA spec with an empty code field. 
+'Expected: Both uploads should not be possible and the upload button should be disabled. 
+  
+'Step: Click Roll back on an older version of <TA_1> and in the dialog click Roll Back again. 
+'Expected: The selected version should become the active version after clicking Rollback button. 
+  
+'Step: Delete an older version of <TA_1> that is not active. 
+'Expected: The version should be removed from the history after confirmation and the active version should remain unchanged. 
+  
+'Step: Try to delete the active version of <TA_1>. 
+'Expected: The active TA should be deleted successfully after refresh it should not be present. 
+  
+'Step: Delete the therapeutic area card of <TA_2> using its delete option and confirm. 
+'Expected: The card and its spec should be removed after confirmation and it should no longer be listed. 
+
+'Step: Obtain the current TA Spec document and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping, Mapping Spec Verification).
+'Expected: The obtained TA Spec values should match the reference values used by Metadata Run Mapping, AI Mapping, and Mapping Spec Verification.
+  
+'Step: Refresh the page and verify the TA Spec section. 
+'Expected: All changes made should be retained after refresh. 
+  
+'Step: Login as <User_2> and try to access the Admin Reference Data page. 
+'Expected: The page should not be accessible to a non-admin user.
+
+4. Objective: 
+To verify the Shared Macros page of the Admin module, including the displayed summary, the macro list and content viewer, the folder download, and the use of the macros by GSPARK. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Shared Macros page under Admin should be available with macros loaded. 
+3. A study with a SAS program that uses the shared macros should be available for GSPARK. 
+  
+Expected Result: 
+The Shared Macros page should display valid summary data, list the macro files with their correct content, allow the folder to be downloaded with matching content, and the macros should be used correctly by GSPARK. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Shared Macros page. 
+'Expected: <User_1> should be able to log in successfully and the Shared Macros page should be displayed with the Shared Macros tab selected. 
+  
+'Step: Verify the summary section at the top of the page. 
+'Expected: The section should display "Shared SDTM macros", the macro library version (e.g., "2026.11.20-9b7afb8f"), total number of macros (e.g., "24 macros"), the note explaining how study SAS programs %include every .sas file in &sdtmmacros (default c:\sdtm_studio\study_tools\macros) and warn in the log when the folder is another version, the R library version (e.g., "2026.11.20-3b6eaf9c") loaded from SDTM_R_LIB (default c:/sdtm_studio/study_tools/r), and the note that the download has both macros/ and r/ (per US 128: "Shared macros are reusable SAS programs").
+
+'Step: Verify the document category of Shared Macros as mentioned in US 128.
+'Expected: Shared Macros should be categorized as "Standard" as defined in US 128.
+  
+'Step: Verify the Download the folder option. 
+'Expected: A red "Download the folder" button should be available and enabled.
+  
+'Step: Verify the list of macros on the left side. 
+'Expected: A list titled "SAS MACROS" should be displayed with all files, each showing its file name and number of lines (e.g., "README.txt", "_dtc.sas", etc.). The list should include a README file and the macro files, and should be scrollable.
+  
+'Step: Compare the total number of macros in the summary with the files in the list. 
+'Expected: The number of macros in the summary should match the number of macro files listed (.sas) file. 
+   
+'Step: Select a file and Verify the content viewer. 
+'Expected: The viewer should display the code of the selected file in a readable monospaced format with all lines visible and scrollable. 
+The content should be read-only with no edit option. 
+  
+'Step: Compare the displayed number of lines of the selected file with its content in the viewer. 
+'Expected: The number of lines shown in the list should match the number of lines of the content displayed. 
+  
+'Step: Verify the version information in the content of a macro file. 
+'Expected: The version mentioned in the file header should match the macro library version shown in the summary section. 
+  
+'Step: Click each file in the list one by one, including the README file. 
+'Expected: The selected file should be highlighted and its own content should be displayed. 
+The content should not be blank. 
+  
+'Step: Scroll through the list to the last file and verify the files at the end. 
+'Expected: All files should be reachable and displayed with their name and line count. 
+  
+'Step: Check whether the R library files are available for viewing on the page. 
+'Expected: The R library files should be viewable and opened in the content viewer once clicked. 
+  
+'Step: Click Download the folder. 
+'Expected: The folder should be downloaded successfully as a compressed file. 
+  
+'Step: Extract the downloaded folder and verify its content. 
+'Expected: The download should contain the macros folder and the R folder as described. 
+The number of macro files, their names and their content should match those displayed on the page. 
+  
+'Step: Refresh the page and verify the summary, the list and the viewer. 
+'Expected: The page should reload with the same version, macro count, file list and content. 
+  
+'Step: Run the study SAS program that uses the shared macros through GSPARK and review the log and output. 
+'Expected: GSPARK should use the shared macros of the displayed version and the program should run without macro errors. 
+A warning should be shown in the log only when the macro folder used is of a different version. 
+
+'Step: Obtain the current Shared Macros files and verify that their values match the input reference used by the agent/engine listed in US 128 (GSPARK).
+'Expected: The obtained Shared Macros files and versions should match the input reference used by GSPARK.
+ 
+ 
+ 5. Objective: 
+To verify the Biomedical Concepts page of the Reference module, including the read-only CDISC snapshot with its versions, search and concept details, and the curated library with its filters and add, edit and delete operations. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Biomedical Concepts page under Reference should be available with CDISC snapshots and curated concepts loaded. 
+3. At least two CDISC snapshot versions should be available. 
+4. A curated concept <Concept_1> with domain, test code, test, unit, type and synonyms should be available as test data, along with a duplicate of it <Concept_2> and an incomplete one <Concept_3>. 
+5. A non-admin user <User_2> should be available to check access. 
+  
+Expected Result: 
+The CDISC snapshot should be read-only with correct versions and details, the curated library should support filtering and valid add, edit and delete operations, invalid input should be handled correctly, and Synthetic Data should use the concepts. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Biomedical Concepts page. 
+'Expected: <User_1> should be able to log in successfully and the Biomedical Concepts page should be displayed with a description of its purpose. 
+  
+'Step: Verify the page header and the tabs. 
+'Expected: The page should display the title "Biomedical Concepts", subtitle "CDISC concept -> SDTM library — grounds findings construction deterministically (--TESTCD · --TEST · unit)", and description with an example ("Systolic Blood Pressure" -> VSTESTCD=SYSBP, VSTEST="Systolic Blood Pressure", VSORRESU=mmHg) (per US 128: "Reusable semantic definitions of clinical concepts and their data elements, linked to dataset specializations and value-level metadata for metadata-driven automation."). Two tabs should be available: "CDISC snapshot" (selected black button) and "Curated library (79)" showing the dynamic count.
+
+'Step: Verify the document category of CDISC Biomedical Concepts as mentioned in US 128.
+'Expected: CDISC Biomedical Concepts should be categorized as "Standard" as defined in US 128.
+  
+'Step: Verify the CDISC snapshot tab. 
+'Expected: The tab should display a snapshot version dropdown (e.g., "Biomedical Concepts 2026-12-16"), a search field ("Search CDISC concepts..."), the source label ("Source: S3 snapshot"), the total number of concepts (e.g., "134 concepts"), a scrollable list of concepts with name and code (e.g., "C75387"), a details panel showing categories and "Data element concepts", and the read-only note "Read-only CDISC package snapshot; curated concepts remain available in the Curated library tab." below the list.
+  
+'Step: Open the snapshot version dropdown and verify the versions. 
+'Expected: All available snapshot versions should be listed with dates, from latest to oldest, and the latest should be selected by default. 
+  
+'Step: Select an older snapshot version. 
+'Expected: The concept list, the concept count and the details should reload for the selected version without errors. 
+  
+'Step: Click different concepts in the concept list. 
+'Expected: The selected concept should be highlighted and its details should be displayed, including the name, code, description, categories and the data element concepts table with the columns Concept, ID, Type and Examples. 
+  
+'Step: Verify the data element concepts count. 
+'Expected: The count of data element concepts should be equal to no of data elements concepts. 
+  
+'Step: Verify the concept count against the concept list. 
+'Expected: The total number shown should match the number of concepts in the list after scrolling to the end. 
+  
+'Step: Search for a concept by name, then by code, then with a value that does not exist. 
+'Expected: Matching concepts should be listed for a name and a code. 
+A clear no-results message should be displayed for a value that does not exist. 
+Clearing the search should restore the full list. 
+  
+'Step: Try to edit or delete a concept in the CDISC snapshot tab. 
+'Expected: No edit, add or delete option should be available, as the snapshot is read-only. 
+  
+'Step: Open the Curated library tab and verify the data displayed. 
+'Expected: A table should be displayed with the columns DOMAIN, TESTCD, TEST, UNIT, TYPE and SYNONYMS, with Edit (purple pencil) and Delete (red X) icons for each concept. Domain filter pills ("All (79)", "DA", "EG", "LB", "PC", "VS"), a filter field ("Filter concepts..."), and a purple "+ Add concept" button should be available.
+  
+'Step: Click each domain filter one by one and then All. 
+'Expected: Only the concepts of the selected domain should be displayed and All should display all concepts. 
+  
+'Step: Enter a text in the filter field, then clear it. 
+'Expected: Only the matching concepts should be displayed, and clearing the filter should restore the list. 
+  
+'Step: Click Add concept and verify the form. 
+'Expected: A form titled "New concept" should be displayed with fields for "Domain (VS)", "TESTCD (SYSBP)", "TEST (Systolic Blood Pressure)", "Unit (mmHg)", Type dropdown (e.g., "Num"), "synonyms, comma-separated (systolic bp, sbp)", and the purple "Save" and "Cancel" buttons.
+  
+'Step: Enter the valid details of <Concept_1> in the form and click Save. 
+'Expected: The concept should be saved successfully, displayed in the table with the entered values, and the curated library count should increase by 1. 
+  
+'Step: Click Add concept, enter some details and click Cancel. 
+'Expected: The form should close and no concept should be added. 
+   
+'Step: Click Edit on <Concept_1>, change a value and click Save. 
+'Expected: The concept should be updated in the table with the changed value and the count should not change. 
+  
+'Step: Click Edit on <Concept_1>, change a value and cancel the edit. 
+'Expected: The concept should remain unchanged. 
+  
+'Step: Click Delete on <Concept_1> and confirm. 
+'Expected: The concept should be removed, and the curated library count should decrease by 1. 
+  
+'Step: Refresh the page and verify both tabs. 
+'Expected: The added, edited and deleted concepts should be retained as per the actions performed, and the snapshot data should remain unchanged. 
+  
+'Step: Generate synthetic data in a study that uses <Concept_1>, and review the output. 
+'Expected: Synthetic Data should use the curated concepts, and the generated findings should reflect the test code, test, unit and type of the concept. 
+Modules that are not listed as users of Biomedical Concepts should not be affected.
+
+'Step: Obtain the current CDISC Biomedical Concepts document/snapshot and verify that its values match the input reference used by the agent/engine listed in US 128 (Synthetic Data).
+'Expected: The obtained Biomedical Concepts values should match the reference values used by Synthetic Data.
+
+6. Objective: 
+To verify the Codelists page of the Reference module, including the snapshot versions, the codelist list and search, the controlled terms with sorting and search, the variable usage, and the use of the codelists by GSPARK. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Codelists page under Reference should be available with CDISC codelists loaded. 
+3. At least two controlled terminology snapshot versions should be available. 
+4. A codelist <Codelist_1> with multiple controlled terms, a codelist <Codelist_2> that is used by variables, and a codelist <Codelist_3> that is not used by any variable should be available as test data. 
+5. A study that uses codelists in a GSPARK program should be available. 
+  
+Expected Result: 
+The Codelists page should display valid, read-only codelist data for each snapshot version with correct counts, details, sorting, search and variable usage, and the codelists should be used correctly by GSPARK. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Codelists page. 
+'Expected: <User_1> should be able to log in successfully and the Codelists page should be displayed with a short description of its purpose. 
+  
+'Step: Verify the page header and the controls. 
+'Expected: The page should display the title "Codelists", description "Browse CDISC controlled terminology codelists and their variable usage." (per US 128: "CDISC controlled terminology codelists specifying standardized submission values and definitions for data items in CDISC datasets."), the total badge "Reference Codelists (1222)", a snapshot version dropdown (e.g., "SDTM CT 2026-09-25 (2026 Q3)") with source "Source: S3 snapshot", and a search field "Search codelists...". A list of codelists should be displayed on the left, and a panel on the right should indicate "No codelist selected" ("Select a codelist to view the variables that reference it.").
+
+'Step: Verify the document category of CDISC Codelists as mentioned in US 128.
+'Expected: CDISC Codelists should be categorized as "Standard" as defined in US 128.
+  
+'Step: Open the snapshot version dropdown and verify the versions. 
+'Expected: All available versions should be listed with their date and period, from latest to oldest. 
+  
+'Step: Select an older version. 
+'Expected: The codelist list and the total count should reload for the selected version without errors, and the selected version should be retained in the dropdown. 
+  
+'Step: Verify the data in the codelist list. 
+'Expected: Each codelist should display its name, its code in a consistent format and the number of variables using it. 
+No value should be blank and the list should be scrollable. 
+   
+'Step: Click <Codelist_1> in the list. 
+'Expected: The codelist should be highlighted and the details panel should display its name, code, number of terms, extensible status, description, the controlled terms table and the variables using it. 
+  
+'Step: Verify the controlled terms table. 
+'Expected: The table should display the columns Submission Value, Preferred Term, Definition and Synonyms, with a search field and a sort option for each column. 
+The number of rows should be displayed and should match the number of terms mentioned in the details. 
+   
+'Step: For each column in the controlled terms table. Select a sample value in each column one by one. 
+'Expected: Matching rows should be displayed for the selected value only. 
+  
+'Step: Click <Codelist_2> and verify the variables using this codelist. 
+'Expected: The number of variables should match the count shown in the list, and the variables should be displayed with their details such as domain and variable name. 
+  
+'Step: Click <Codelist_3> and verify the variables using this codelist. 
+'Expected: The number of variables should be zero and a clear message that no variable usage is recorded should be displayed. 
+   
+'Step: Search for a codelist by name, then by code, then with a value that does not exist. 
+'Expected: Matching codelists should be listed for a name and a code. 
+A clear no-results message should be displayed for a value that does not exist. 
+Clearing the search should restore the full list. 
+  
+'Step: Select a codelist, change the snapshot version and verify the details panel. 
+'Expected: The details should be refreshed  or cleared for the selected version, without errors. 
+  
+'Step: Compare the same codelist across two snapshot versions. 
+'Expected: Terms that were added, changed or removed between versions should be reflected correctly, with no data from another version. 
+  
+'Step: Try to add, edit or delete a codelist or a term. 
+'Expected: No add, edit or delete option should be available, since the codelists are reference data from the snapshot. 
+  
+'Step: Refresh the page and verify the page. 
+'Expected: The page should reload with the latest version selected by default and the same data. 
+  
+'Step: Login as <User_2> and open the Codelists page. 
+'Expected: The page should be viewable as per the role (to be confirmed). 
+  
+'Step: Run a GSPARK program in a study that uses <Codelist_2> and review the output. 
+'Expected: GSPARK should use the codelist values of the selected version, and the output values should be valid submission values from the codelist. 
+Modules that are not listed as users of the codelists should not be affected.
+
+'Step: Obtain the current CDISC Codelists document/snapshot and verify that its values match the input reference used by the agent/engine listed in US 128 (GSPARK).
+'Expected: The obtained CDISC Codelists values should match the reference values used by GSPARK.
+
+7. Objective: To verify the Derivation Standard page under the Reference module, including the version, TA spec, and domain dropdowns, the summary metrics and filter checkboxes, the collapsible CORE plan section, and the variable grid with sorting, filtering, clearing filters, and CSV/Excel exports. 
+
+Requirement ID: SDTM-128 
+
+Test-Step/Pre-Requisite: 
+
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Derivation Standard page under Reference should be available with derivation data loaded. 
+3. At least two IG-CORE versions (e.g., <IG_Version_1> marked in use and <IG_Version_2>), multiple TA specs (Core only, Oncology, Virology), and at least one domain <Domain_1> (e.g., DM) with derived variables should be available as test data. 
+4. Variables representing different derivation sources and rules (e.g., standard program, rule library, differing fields) should be available in <Domain_1>. 
+
+Expected Result: 
+The Derivation Standard page should accurately load and filter variable derivation data based on the selected IG-CORE version, TA spec, and domain, display accurate summary metrics and CORE plan details, and support multi-column sorting, filtering, clearing filters, and CSV/Excel exports without errors. 
+
+Test Steps: 
+
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Derivation Standard page. 
+'Expected: <User_1> should be able to log in successfully and the Derivation Standard page should be displayed with the title "Derivation Standard", a description stating that one derivation for every domain variable is merged from the Construction Standards (IG-CORE spec, therapeutic-area spec, curated derivations), rule library and conditions, CORE catalogue, and standard programs (per US 128: "Domain build standard derivations maintained by the GCDS team."), and an informational note about the active IG-CORE version (e.g., "Under IG-CORE 3.5, the version in use. It changed 0 DM variables from IG-CORE 3.4...").
+
+'Step: Verify the document category of Derivation Standards as mentioned in US 128.
+'Expected: Derivation Standards should be categorized as "Standard" as defined in US 128.
+
+'Step: Verify the top-level dropdowns and page controls. 
+'Expected: The page should display the IG-CORE version dropdown, TA spec dropdown, and domain dropdown, along with the summary metrics line, three filter checkboxes ("only what this IG-CORE version changed", "only where sources disagree", "only where the standard program differs"), the collapsed CORE plan bar, the "Clear filters" button, "CSV" and "Excel" export buttons, and the derivation variables grid.
+
+'Step: Open the IG-CORE version dropdown and verify the listed versions. 
+'Expected: All available IG-CORE versions should be listed with the active version marked as in use, along with older versions. 
+
+'Step: Select an older IG-CORE version <IG_Version_2> from the dropdown. 
+'Expected: The page should reload the summary metrics, CORE plan, and variable grid for <IG_Version_2> without errors, and the selected version should be retained in the dropdown. Reselect <IG_Version_1> for subsequent checks. 
+
+'Step: Open the TA spec dropdown and switch between Core only (no TA spec), Oncology, and Virology. 
+'Expected: The dropdown should list Core only (no TA spec), Oncology, and Virology. Selecting each option should refresh the metrics, CORE plan, and variable grid accordingly without errors. 
+
+'Step: Open the domain dropdown and select <Domain_1> (e.g., DM). 
+'Expected: The dropdown should display the domain name along with its derived count (e.g., DM (53/57 derived)). Selecting <Domain_1> should load its variables and match the footer row count. 
+
+'Step: Verify the summary metrics line against the grid data. 
+'Expected: The counts shown for total variables, variables with a derivation, sources disagreeing, from the standard program, and where standards name other fields should match the actual records in the grid. 
+
+'Step: Toggle each of the three filter checkboxes one by one: "only what this IG-CORE version changed", "only where sources disagree", and "only where the standard program differs", then uncheck them. 
+'Expected: Checking each box should filter the grid to display only matching rows. Unchecking should restore the full list of variables for <Domain_1>. 
+
+'Step: Click on the collapsible "CORE plan" bar to expand it. 
+'Expected: The CORE plan panel should expand showing the summary text (e.g., build steps run, test-map rows, conditions), the left metadata table (Structure, Record sources, Lookups, Visit keys, Record keys, Sort), and the right build steps table (Step, Runs, Where, Why / what. 
+
+'Step: Click the CORE plan bar again to collapse it. 
+'Expected: The panel should collapse cleanly without affecting the variable grid below. 
+
+'Step: Verify the columns and data in the derivation variables grid. 
+'Expected: The grid should display the columns Variable, Label, Type, Codelist, Derivation, Rule (with status badges such as "REVIEW" in orange, "AUTO" in green, "OPEN" in red), Sources, Conditions, Sources disagree and Found in. And the total footer row count should match the grid rows.
+
+'Step: Sort a single column in ascending and descending order, then hold Shift and click a second column header to perform multi-column sorting. 
+'Expected: Rows should sort accurately in both directions for a single column, and multi-column sorting should order rows hierarchically based on the Shift-clicked columns. 
+
+'Step: Apply column filters using an existing value for each column. At last click clear filters. 
+'Expected: Matching rows should display for existing values and clicking Clear filters should remove all filters and restore the full grid. 
+
+'Step: Click the CSV export button and then the Excel export button. 
+'Expected: Valid CSV and Excel files should download successfully containing the currently displayed derivation variable data matching the grid columns and rows.
+
+8. Objective: To verify the expandable row-detail panel for individual variables, the View as editor toggle and role-based access behavior, page refresh persistence, and the downstream use of Derivation Standards by GSPARK. 
+
+Requirement ID: SDTM-128 
+
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Derivation Standard page under Reference should be available with <Domain_1> (e.g., DM) containing a derived variable <Variable_1> (e.g., BRTHDTC) and a second derived variable <Variable_2> (e.g., USUBJID or AGE). 
+3. A study that uses Derivation Standards in a GSPARK program should be available. 
+
+Expected Result: Clicking any variable row should display accurate derivation, staged CORE build, mapping rule, and rule metadata details; role-based access and editor controls should work as defined; page refresh should persist defaults; and GSPARK should apply the active Derivation Standard rules accurately during domain build. 
+
+Test Steps: 
+
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Derivation Standard page. 
+'Expected: The Derivation Standard page should load with the active IG-CORE version and <Domain_1> variables displayed in the grid. 
+
+'Step: Click on <Variable_1> in the derivation variables grid. 
+'Expected: The row should be highlighted and the bottom detail panel should open displaying the variable header along with a close (X) icon. 
+
+'Step: Verify the sections inside the bottom detail panel for <Variable_1>. 
+'Expected: The panel should display the Standard program table (Section · block, Rule, Only when, For records where, Value), the Full CORE build (staged) code snippet, the Mapping Rule, Rule and Conditions. 
+
+'Step: Click on <Variable_2> in the grid while the detail panel is open. 
+'Expected: The highlight should move to <Variable_2> and the bottom detail panel should refresh with all details for <Variable_2> without retaining any previous data from <Variable_1>. 
+
+'Step: Click the close (X) icon on the bottom detail panel. 
+'Expected: The detail panel should close cleanly and the full grid view should remain intact. 
+
+'Step: Refresh the browser page. 
+'Expected: The page should reload cleanly with the active (in use) IG-CORE version selected by default, consistent summary metrics, and no stale selections or UI errors. 
+
+'Step: Open a study that uses <Domain_1> and run a GSPARK program, then inspect the generated output for <Variable_1> and <Variable_2>. 
+'Expected: GSPARK should apply the active Derivation Standard rules for the selected IG-CORE version and produce accurate derived values matching the standard program and mapping rules. Modules not listed as users of Derivation Standards should not be affected.
+
+'Step: Obtain the current Derivation Standards document/export and verify that its values match the input reference used by the agent/engine listed in US 128 (GSPARK).
+'Expected: The obtained Derivation Standards values should match the reference values used by GSPARK.
+
+9. Objective: 
+To verify the Historical Precedent section of the Admin Reference Data page, including the displayed data and the replace operation. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. Historical Precedent should be present. 
+4. A valid file <Precedent_File_1> and an unsupported file <Invalid_File_1> should be available as test data. 
+  
+Expected Result: 
+The Historical Precedent section should display valid data and support replacing the file with correct handling of invalid input. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the Historical Precedent section and verify the data displayed. 
+'Expected: The section should display the name "Historical Precedent", status badge "present" (green badge; or other status such as "not built"/"missing" when absent), the description "Precedent from prior mappings. Upload a distilled .json, or build it from raw parquet mapping files below." (per US 128: "Consolidated file with approved mappings from previous study mapping specifications and domain builds"), the storage path (e.g., "rag/historical_precedent.json"), file size (e.g., "139.4 MB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of Historical Precedent as mentioned in US 128.
+'Expected: Historical Precedent should be categorized as "Historical" as defined in US 128.
+  
+'Step: Click Replace in the Historical Precedent section and select the valid file <Precedent_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the Historical Precedent section after the upload. 
+'Expected: The status should remain present. 
+The file size and the last updated date and time should be updated to the new file. 
+  
+'Step: Click Replace and select the unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the existing file details should remain unchanged. 
+  
+'Step: Click Replace and cancel the file selection. 
+'Expected: No upload should happen and the existing file details should remain unchanged. 
+
+'Step: Obtain the current Historical Precedent document and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained Historical Precedent values should match the reference values used by Metadata Run Mapping and AI Mapping.
+    
+'Step: Refresh the page and verify the Historical Precedent section. 
+'Expected: The updated file details should be retained after refresh. 
+  
+  
+  10. Objective: 
+To verify the Learned Mappings section of the Admin Reference Data page, including the displayed data, the automatic update on approval and the replace operation. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. Learned Mappings should be present. 
+4. A valid file <Learned_File_1> and an unsupported file <Invalid_File_1> should be available as test data. 
+5. An AI mapping suggestion should be available for approval in a study. 
+  
+Expected Result: 
+The Learned Mappings section should display valid data, update automatically when mappings are approved, and support replacing the file. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the Learned Mappings section and verify the data displayed. 
+'Expected: The section should display the name "Learned Mappings", status badge "present" (green badge; or other status such as "not built"/"missing" when absent), the description "User-approved learned mappings (built automatically as you approve)." (per US 128: "Reusable source-to-target mapping patterns captured from reviewed mapping outcomes and feedback to guide future mapping recommendations."), the storage path (e.g., "rag/learned_mappings.json"), file size (e.g., "32.4 KB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of Learned Mappings as mentioned in US 128.
+'Expected: Learned Mappings should be categorized as "RAG" as defined in US 128.
+  
+'Step: Note the file size and last updated date and time of Learned Mappings. 
+'Expected: The values should be noted for comparison. 
+  
+'Step: Approve a mapping suggestion in a study, then return to the Reference Data page and refresh. 
+'Expected: The file size and last updated date and time of Learned Mappings should be updated to reflect the new approval. 
+  
+'Step: Reject a mapping suggestion in a study and recheck the section. 
+'Expected: Rejected mappings should not be added to Learned Mappings. 
+  
+'Step: Click Replace in the Learned Mappings section and select the valid file <Learned_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the Learned Mappings section after the upload. 
+'Expected: The status should remain present. 
+The file size and the last updated date and time should be updated to the new file. 
+  
+'Step: Click Replace and select the unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the existing file details should remain unchanged. 
+  
+'Step: Click Replace and cancel the file selection. 
+'Expected: No upload should happen and the existing file details should remain unchanged. 
+
+'Step: Obtain the current Learned Mappings document and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained Learned Mappings values should match the reference values used by Metadata Run Mapping and AI Mapping.
+  
+'Step: Refresh the page and verify the Learned Mappings section. 
+'Expected: The updated file details should be retained after refresh. 
+ 
+ 
+ 11. Objective: 
+To verify the Variable Catalog section of the Admin Reference Data page, including the displayed data and the replace operation. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. Variable Catalog should be present. 
+4. A valid file <Catalog_File_1> and an unsupported file <Invalid_File_1> should be available as test data. 
+  
+Expected Result: 
+The Variable Catalog section should display valid data and support replacing the file with correct handling of invalid input. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the Variable Catalog section and verify the data displayed. 
+'Expected: The section should display the name "Variable Catalog", status badge "present" (green badge; or other status such as "not built"/"missing" when absent), the description "All-domain SDTM variable catalog (~16k vars) — grounds the RAG index + LLM candidate lists." (per US 128: "Searchable catalog of source and target variables, including definitions, data types, domains, and applicable codelists to support variable matching."), the storage path (e.g., "rag/variable_catalog.json"), file size (e.g., "5.5 MB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of Variable Catalog as mentioned in US 128.
+'Expected: Variable Catalog should be categorized as "RAG" as defined in US 128.
+  
+'Step: Click Replace in the Variable Catalog section and select the valid file <Catalog_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the Variable Catalog section after the upload. 
+'Expected: The status should remain present. 
+The file size and the last updated date and time should be updated to the new file. 
+  
+'Step: Click Replace and select the unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the existing file details should remain unchanged. 
+  
+'Step: Click Replace and cancel the file selection. 
+'Expected: No upload should happen and the existing file details should remain unchanged. 
+  
+'Step: Upload a file with a different structure or missing variables <Catalog_File_2> 
+'Expected: The system should reject the file and the previous catalog should not be corrupted. 
+
+'Step: Obtain the current Variable Catalog document and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained Variable Catalog values should match the reference values used by Metadata Run Mapping and AI Mapping.
+  
+'Step: Refresh the page and verify the Variable Catalog section. 
+'Expected: The updated file details should be retained after refresh. 
+ 
+ 
+ 12. Objective: 
+To verify the RAG Index (FAISS) section of the Admin Reference Data page, including the displayed data, the replace operation and its dependency on RAG Chunks. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. RAG Index (FAISS) and RAG Chunks (metadata) should be present. 
+4. A valid index file <Index_File_1> with its matching chunks file <Chunks_File_1> and an unsupported file <Invalid_File_1> should be available as test data. 
+5. Access to restart the backend should be available. 
+  
+Expected Result: 
+The RAG Index section should display valid data and support replacing the index together with its matching chunks file. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the RAG Index (FAISS) section and verify the data displayed. 
+'Expected: The section should display the name "RAG Index (FAISS)", status badge "present" (green badge; or other status such as "not built"/"missing" when absent), the description "Prebuilt semantic index (spec rows + variable catalog + IG/TAUG chunks) the RAG tier queries. Upload TOGETHER with RAG Chunks, then restart the backend to load it." (per US 128: "FAISS vector index of embedded reference content used for efficient similarity search to retrieve relevant mapping examples and standards."), the storage path (e.g., "sdtm/rag/faiss_index.bin"), file size (e.g., "70.7 MB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of RAG Index (FAISS) as mentioned in US 128.
+'Expected: RAG Index (FAISS) should be categorized as "RAG" as defined in US 128.
+  
+'Step: Click Replace in the RAG Index (FAISS) section and select the valid file <Index_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the RAG Index (FAISS) section after the upload. 
+'Expected: The status should remain present. 
+The file size and the last updated date and time should be updated to the new file. 
+  
+'Step: Click Replace and select the unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the existing file details should remain unchanged. 
+  
+'Step: Click Replace and cancel the file selection. 
+'Expected: No upload should happen and the existing file details should remain unchanged. 
+  
+'Step: Upload the matching <Chunks_File_1> in the RAG Chunks section, restart the backend and run a mapping that uses the RAG tier. 
+'Expected: The new index should be loaded and mapping suggestions should be returned without errors. 
+  
+'Step: Replace only the RAG Index with a file that does not match the current RAG Chunks and run a mapping that uses the RAG tier. 
+'Expected: The mismatch should be handled with a clear error or warning, or results should be flagged as invalid. 
+
+'Step: Obtain the current RAG Index (FAISS) file and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained RAG Index (FAISS) values should match the reference values used by Metadata Run Mapping and AI Mapping.
+  
+'Step: Refresh the page and verify the RAG Index (FAISS) section. 
+'Expected: The updated file details should be retained after refresh. 
+
+13. Objective: 
+To verify the RAG Chunks (metadata) section of the Admin Reference Data page, including the displayed data, the replace operation and its need to match the RAG Index. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. RAG Chunks (metadata) and RAG Index (FAISS) should be present. 
+4. A valid chunks file <Chunks_File_1> matching the index <Index_File_1> and an unsupported file <Invalid_File_1> should be available as test data. 
+  
+Expected Result: 
+The RAG Chunks section should display valid data and support replacing the file only when it matches the RAG Index. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the RAG Chunks (metadata) section and verify the data displayed. 
+'Expected: The section should display the name "RAG Chunks (metadata)", status badge "present" (green badge; or other status such as "not built"/"missing" when absent), the description "Per-vector metadata for the RAG Index (domain/variable/label/text). Must match the uploaded RAG Index exactly." (per US 128: "Retrievable segments of reference content with metadata such as source, version, domain, and variable identifiers for filtering and traceability."), the storage path (e.g., "sdtm/rag/rag_chunks.json"), file size (e.g., "9.7 MB"), and last updated date and time in a valid format, along with a "Replace" button.
+
+'Step: Verify the document category of RAG Chunks (metadata) as mentioned in US 128.
+'Expected: RAG Chunks (metadata) includes CDISCIG should be categorized as "RAG" as defined in US 128.
+  
+'Step: Click Replace in the RAG Chunks (metadata) section and select the valid file <Chunks_File_1>. 
+'Expected: The file should be uploaded successfully and a success confirmation should be displayed. 
+  
+'Step: Verify the RAG Chunks (metadata) section after the upload. 
+'Expected: The status should remain present. 
+The file size and the last updated date and time should be updated to the new file. 
+  
+'Step: Click Replace and select the unsupported file <Invalid_File_1>. 
+'Expected: The upload should be rejected with a clear error message and the existing file details should remain unchanged. 
+  
+'Step: Click Replace and cancel the file selection. 
+'Expected: No upload should happen and the existing file details should remain unchanged. 
+  
+'Step: Replace the chunks with a file that does not match the current RAG Index and run a mapping that uses the RAG tier. 
+'Expected: The mismatch should be handled with a clear error or warning, or results should be flagged as invalid. 
+  
+'Step: Upload the matching index and chunks together, restart the backend and run a mapping that uses the RAG tier. 
+'Expected: Mapping suggestions should be returned correctly with metadata such as domain, variable, label and text. 
+
+'Step: Obtain the current RAG Chunks (metadata) file and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained RAG Chunks (metadata) values should match the reference values used by Metadata Run Mapping and AI Mapping.
+  
+'Step: Refresh the page and verify the RAG Chunks (metadata) section. 
+'Expected: The updated file details should be retained after refresh. 
+
+14. Objective: 
+To verify the RAG Semantic Index section of the Admin Reference Data page, including its status, the build operation and its dependency on the Core and TA specs. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Reference Data page under Admin should be available. 
+3. Core Spec and at least one TA Spec should be present. 
+4. The required cloud permissions for building the index should be available (to be confirmed). 
+5. A test environment where the permissions can be removed should be available to check the failure case (to be confirmed). 
+  
+Expected Result: 
+The RAG Semantic Index should show its build status, be built from the Core and TA specs without any upload, and handle failures clearly. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Admin and open the Reference Data page. 
+'Expected: <User_1> should be able to log in successfully and the Reference Data page should be displayed. 
+  
+'Step: Scroll to the RAG Semantic Index section and verify the data displayed. 
+'Expected: The section should display the name "RAG Semantic Index", status badge "not built" (yellow/amber badge; or "built"/"present" once generated), the description "Titan v2 embeddings in Amazon S3 Vectors — generated from the core/TA spec, not uploaded. Rebuild after changing the specs. Needs s3vectors:* IAM." (per US 128: "Meaning-based retrieval layer linking reference content, embeddings, and metadata to identify contextually relevant mapping guidance."), and a "Build index" button.
+
+'Step: Verify the document category of RAG Semantic Index as mentioned in US 128.
+'Expected: RAG Semantic Index should be categorized as "RAG" as defined in US 128.
+  
+'Step: Click Build index. 
+'Expected: The build should start and progress should be indicated 
+  
+'Step: Wait for the build to complete and verify the section. 
+'Expected: The status should change to built or present, and details such as the build date and time should be displayed in a valid format. 
+  
+'Step: Run a mapping that uses the RAG tier in a study. 
+'Expected: Mapping suggestions should be returned using the semantic index. 
+  
+'Step: Replace the Core Spec or a TA Spec, return to the section and verify the status. 
+'Expected: The section should indicate that a rebuild is needed or allow rebuilding (to be confirmed). 
+  
+'Step: Click Build index again. 
+'Expected: The index should be rebuilt successfully and reflect the updated specs. 
+
+'Step: Obtain the current RAG Semantic Index output/metadata and verify that its values match the input reference used by the agents/engines listed in US 128 (Metadata Run Mapping, AI Mapping).
+'Expected: The obtained RAG Semantic Index values should match the reference values used by Metadata Run Mapping and AI Mapping.
+   
+'Step: Refresh the page and verify the section. 
+'Expected: The latest status should be retained after refresh.
+
+15. Objective: 
+To verify the overview section, the library and release status, and the domain list of the Standard Programs page. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Standard Programs page under Reference should be available with standard programs loaded. 
+3. A domain <Domain_1> with a standard program and a domain <Domain_2> without a standard program should be available. 
+  
+Expected Result: 
+The page should display valid summary, library, release and domain data with the correct counts and actions. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Standard Programs page. 
+'Expected: <User_1> should be able to log in successfully and the Standard Programs page should be displayed with the title "Standard Programs" and description "A domain's standard program, written once for every study: the SAS program and the JSON that describes it, step by step. Each study's program and Prep steps are made from them, and the Derivation Standard reads the same rules." (per US 128: "Programs created by the SDTM admin.").
+
+'Step: Verify the document category of Standard Programs as mentioned in US 128.
+'Expected: Standard Programs should be categorized as "Template" as defined in US 128.
+  
+'Step: Verify the program review summary at the top of the page and expand it. 
+'Expected: The summary should display the counts of programs changed to the standard, decided in each study and kept as the program, and should expand to show their details. 
+The counts should be valid numbers. 
+  
+'Step: Verify the information banner about the program in use. 
+'Expected: The banner should state that every study uses the latest standard program and display how many programs are in use from the application and from an uploaded version. 
+   
+'Step: Verify the library section. 
+'Expected: The library version should be displayed in major.minor.patch format with the rules for patch, minor and major changes. 
+The New major version of every program option should be displayed. 
+  
+'Step: Verify the release status in the library section. 
+'Expected: The standard in use, the newer available standard and the number of changes in the program domains should be displayed. 
+The status should indicate whether a release has been made. 
+  
+'Step: Verify the column headers of the domain table. 
+'Expected: The columns Domain, Version in use, Last change and Settings should be displayed with Edit and more options for each domain with a program. 
+  
+'Step: Verify the data of <Domain_1>. 
+'Expected: The domain code and name, the version in use in a valid format, the last change description with a valid date, and the number of settings should be displayed. 
+   
+'Step: Click the more options menu of <Domain_1>. 
+'Expected: The menu should list the options to upload a new version, view its versions and download the SAS and JSON. 
+  
+'Step: Verify the actions available at the end of the domain list. 
+'Expected: Options to download all versions, upload versions and add another domain that is not in the list should be displayed and enabled. 
+  
+'Step: Expand and collapse the guide on how to write a standard program. 
+'Expected: The guide should expand and collapse correctly and describe the SAS program and the JSON file with their structure. 
+  
+'Step: Refresh the page and verify the page. 
+'Expected: The page should reload with the same data.
+
+16. Objective: 
+To verify the version history, the SAS and JSON content, the downloads, and the studies made from a standard program. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Standard Programs page under Reference should be available with standard programs loaded. 
+3. A domain <Domain_1> with a standard program, retained versions and studies using it should be available. 
+  
+Expected Result: 
+The version history, SAS and JSON content, downloads and study usage should be valid and consistent. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Standard Programs page. 
+'Expected: <User_1> should be able to log in successfully and the Standard Programs page should be displayed with a short description of its purpose. 
+  
+'Step: Click the row of <Domain_1> to expand it. 
+'Expected: The row should expand and display the versions of the domain, and clicking it again should collapse it. 
+  
+'Step: Verify the version history table. 
+'Expected: The columns Version, Note, By, When and What changed should be displayed, listed from latest to oldest. 
+The version in use should be marked with a green "IN USE" badge and should display the number of studies using it (blue pill, e.g., "11 studies"). 
+SAS and JSON options should be available for each version. 
+   
+'Step: Expand the earlier changes of a version. 
+'Expected: The earlier changes should be displayed in order with valid dates and descriptions. 
+  
+'Step: Click SAS for the version in use. 
+'Expected: The SAS program should be displayed in a readable viewer with a header, the study configuration and the program code, and a Download and close option. 
+  
+'Step: Click JSON for the version in use. 
+'Expected: The JSON should be displayed in a readable viewer with the domain, program, notes and configuration with default and allowed values and descriptions, and a Download and close option. 
+  
+'Step: Click Download in the SAS viewer and in the JSON viewer. 
+'Expected: The SAS and JSON files should be downloaded successfully, and their content should match the content displayed. 
+  
+'Step: Close the SAS and JSON viewers by clicking close button. 
+'Expected: The viewers should close without affecting the row. 
+  
+'Step: Select the download of the SAS and JSON from the more options menu. 
+'Expected: The SAS and JSON of the version in use should be downloaded successfully and should match the viewers. 
+  
+'Step: Verify the studies made from this program card. 
+'Expected: A table with the columns Study, Its Prep was made from and Uses should be displayed. 
+The number of studies should match the number shown for the version in use. 
+Each study should display its version and what it uses. 
+   
+'Step: Click Download all versions. 
+'Expected: All versions of all programs should be downloaded successfully, and the content should match the versions listed on the page. 
+  
+'Step: Run a GSPARK program in a study that uses <Domain_1> and review the log and output. 
+'Expected: GSPARK should use the version in use of the standard program, and the program should run without errors. 
+Modules that are not listed as users of the standard programs should not be affected.
+
+'Step: Obtain the current Standard Program SAS and JSON documents and verify that their values match the input reference used by the agent/engine listed in US 128 (GSPARK).
+'Expected: The obtained Standard Program files should match the input reference used by GSPARK.
+
+17. Objective: 
+To verify editing, uploading new and first versions, adding a domain, and the major release of all programs. 
+  
+Requirement ID: 
+SDTM-128 
+  
+Test-Step/Pre-Requisite: 
+1. <User_1> should have access to <App_1> as an Admin user. 
+2. The Standard Programs page under Reference should be available with standard programs loaded. 
+3. A domain <Domain_1> with a standard program and a domain <Domain_2> without a standard program should be available. 
+4. Valid SAS and JSON files <Program_SAS_1> and <Program_JSON_1>, an unsupported file <Invalid_File_1> and a SAS file with an error <Error_SAS_1> should be available as test data. 
+5. A test environment should be used for the major release, since it affects every program. 
+  
+Expected Result: 
+Edits, uploads and the major release should create valid versions, handle invalid input correctly and keep the studies on the correct versions. 
+  
+Test Steps: 
+'Step: Login to <App_1> using SSO for <User_1>. Navigate to Reference and open the Standard Programs page. 
+'Expected: <User_1> should be able to log in successfully and the Standard Programs page should be displayed with a short description of its purpose. 
+  
+'Step: Click Edit on <Domain_1>. 
+'Expected: The SAS program in use should open for editing in the page with an option to save with a comment. 
+  
+'Step: Change the SAS program and click Save without entering a comment. 
+'Expected: The save should be blocked until a comment is entered. 
+  
+'Step: Enter a comment <Comment_1> and click Save. 
+'Expected: The changes and the effect on each study should be displayed and checked, and nothing should be kept until the save is completed with the comment. 
+  
+'Step: Confirm the save and verify the domain row and the version history. 
+'Expected: A new version should be created with the next version number according to the type of change (patch, minor or major), the comment, the user and the date and time. These details should be shown in version table after save is completed. 
+  
+'Step: Click Edit on <Domain_1>, change the SAS program and cancel. 
+'Expected: No new version should be created and the version in use should not change. 
+  
+'Step: Edit <Domain_1> with a SAS error code <Error_SAS_1> and save. 
+'Expected: The check should report the error clearly and the invalid version should not be made current and cannot be saved until the error code is fixed. 
+  
+'Step: Click the more options menu of <Domain_1>, select Upload new version and select <Program_SAS_1> and <Program_JSON_1> together. 
+'Expected: Both files should be uploaded successfully, recognized by their extension, and a new version should be created. 
+  
+'Step: Upload an unsupported file <Invalid_File_1> and a supported file with wrong content. 
+'Expected: Both uploads should be rejected with a clear error message and no version should be created. 
+  
+'Step: Make an earlier version of <Domain_1> current again. 
+'Expected: The earlier version should become the version in use, and all versions should still be retained. 
+  
+'Step: Verify the studies that use <Domain_1> after the changes. 
+'Expected: Studies following the version in use should take the new version, and pinned studies should stay on the version they were built with. 
+
+'Step: Click Another domain (not in the list), enter a new domain code and upload the first version option. 
+'Expected: The new domain should be added to the list with its first version (to be confirmed whether custom domains are allowed). 
+  
+'Step: Use the Upload versions option at the bottom and upload multiple versions together. 
+'Expected: All valid versions should be uploaded and listed, and invalid ones should be reported clearly. 
+  
+'Step: Click New major version of every program in a Library Card. 
+'Expected: A form should be displayed listing every domain with its change from the current version to the next major version, the standard it is written to, an in-force date, a reason field and the option to keep studies on their versions. 
+  
+'Step: Verify the data in the major version form. 
+'Expected: Each domain should display the correct current and new versions, the standard and date should be valid, and the library version should be displayed as the combination of version, standard and effective date. 
+  
+'Step: Try to save the major release without entering a reason. 
+'Expected: The save should be blocked until the reason is entered. 
+  
+'Step: Click Cancel in the major version form. 
+'Expected: The form should close and no version should be created. 
+  
+'Step: Enter a reason <Reason_1>, keep the option to keep studies on their versions selected and save the release. 
+'Expected: Every program should become the next major version and the library version should be updated. 
+Studies should stay on the versions they use, and the release status should show the release. 
+  
+'Step: Verify the studies after the release, then repeat the release with the option to keep studies unselected. 
+'Expected: Studies should follow the option selected and a study on an older major version after the effective date. 
+  
+'Step: Refresh the page and verify the library, the domain list and the version histories. 
+'Expected: All changes should be retained after refresh. 
+  
+'Step: Run a GSPARK program in a study that uses <Domain_1> and review the output. 
+'Expected: GSPARK should use the new standard program version, and the output should reflect the changes made. 
+Modules that are not listed as users of the standard programs should not be affected.
+
+18. Objective:
+To verify role-based access control for a Non-Admin user across Admin panel modules and Reference page modules (Derivation Standard, Biomedical Concepts, and Codelists).
+
+Requirement ID:
+SDTM-128
+
+Test-Step/Pre-Requisite:
+1. <User_2> should have access to <App_1> as a Non-Admin user.
+2. Admin panel modules (Reference Data, Shared Macros) and Reference page modules (Derivation Standard, Biomedical Concepts, Codelists) should be available in <App_1>.
+
+Expected Result:
+The Non-Admin user <User_2> should not be able to access any Admin panel modules, and should be able to access and view the Reference page modules: Derivation Standard, Biomedical Concepts, and Codelists as per non-admin permissions.
+
+Test Steps:
+'Step: Login to <App_1> using SSO for <User_2>.
+'Expected: <User_2> should be able to log in successfully.
+
+'Step: Verify the left navigation menu for the Admin module.
+'Expected: The Admin module option should not be visible or accessible to <User_2>.
+
+'Step: Attempt to directly navigate to the Admin Reference Data URL (/admin?section=reference) and Admin Shared Macros URL (/admin?section=shared-macros).
+'Expected: Access should be denied or redirected for <User_2>, and the Admin panel modules should not be displayed.
+
+'Step: Navigate to Reference and open the Derivation Standard page.
+'Expected: <User_2> should be able to access and view the Derivation Standard page, including the dropdowns, CORE plan, variable grid, and row details, without errors.
+
+'Step: Navigate to Reference and open the Biomedical Concepts page.
+'Expected: <User_2> should be able to access and view the Biomedical Concepts page (CDISC snapshot and Curated library) without errors.
+
+'Step: Navigate to Reference and open the Codelists page.
+'Expected: <User_2> should be able to access and view the Codelists page, including the snapshot versions, codelist list, controlled terms table, and variable usage panel, without errors.
+
+'Step: Refresh the page on Reference -> Codelists and verify session permissions remain enforced.
+'Expected: <User_2> should remain able to view the permitted Reference modules and still be restricted from accessing Admin panel modules.
