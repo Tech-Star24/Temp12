@@ -1,0 +1,686 @@
+#MindMapExport FreeplaneVersion:freeplane 1.8.0
+
+1 SDTM 181
+1.1 Delivery Package Page
+1.1.1 Delivery Package Interface
+NOTE:
+Objective:
+Verify that the Delivery Package page loads for an authorized user with the Delivery Notes, Specification version and Package Configuration sections and their options for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+
+Expected Result:
+The Delivery Package page should display the Delivery Notes section (Decisions made, Pending items and Future implementations columns, each with its count and its Add decision, Add item or Add idea option, along with the Save notes button and the open items indicator), the Specification version section (current version, status, Analysis phase button and Major bump button) and the Package Configuration section (Domains to include, Output formats, Include Define-XML, Include Programs (Python/SAS) and the Generate Package button).
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review the Delivery Notes section.
+'Expected Delivery Notes should display three columns: Decisions made, Pending items and Future implementations, each with its count and Add decision, Add item and Add idea options.
+The Save notes button and the open items indicator should be displayed.
+
+'Step Scroll down and review the Specification version section.
+'Expected The current specification version, its status, and the Analysis phase and Major bump buttons should be displayed.
+
+'Step Scroll down and review the Package Configuration section.
+'Expected Domains to include, Output formats, Include Define-XML, Include Programs (Python/SAS) and the Generate Package button should be displayed.
+1.1.2 Counters Update on Add, Remove, Complete
+NOTE:
+
+Objective:
+Verify that the counts of Decisions made, Pending items and Future implementations, the Pending counter and the open items indicator update correctly when an authorized user adds, completes and removes items for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. The Lead Review pending item should be present on the page.
+
+Expected Result:
+The column counts, the Pending counter and the open items indicator should increase when items are added, the Pending counter should increase and the open items indicator should decrease when a pending item is completed, and all values should return to their initial values after the added items are removed.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Note the initial count of each column, the Pending counter (e.g. 0/1) and the open items indicator.
+'Expected The initial values should be displayed correctly.
+
+'Step Add one decision, one pending item and one future implementation with Sample text, categories, , and click Save notes.
+'Expected Decisions made and Future implementations counts should increase by 1.
+The Pending counter should show counter (e.g. 0/2) (completed + later / All) and the open items indicator should increase.
+
+'Step Change the new pending item status to Completed and click Save notes.
+'Expected The Pending counter should increase to completed/total (e.g. 1/2) and the open items indicator should decrease by 1.
+
+'Step Remove the added decision, pending item and future implementation using X one by one and click Save notes.
+'Expected All counts, the Pending counter and the open items indicator should return to their initial values.
+1.1.3 Save Notes Button State Changes
+NOTE:
+
+Objective:
+Verify that the Save notes button shows Saved when there is no change, becomes active when an authorized user edits the Delivery Notes, and returns to Saved after the notes are saved for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+
+Expected Result:
+The Save notes button should show Saved and appear inactive when nothing has changed, should become active after an edit, and should return to Saved after the notes are saved.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Observe the Save notes button before making any change.
+'Expected The button should show Saved and appear inactive.
+
+'Step Click Add decision and enter text in the new row.
+'Expected The button should change to Save notes and become active.
+
+'Step Click Save notes.
+'Expected Notes should be saved successfully and the button should return to Saved and appear inactive.
+1.2 Decisions from GSPARK and GCDS
+1.2.1 GSPARK and GCDS Decisions Auto-Displayed
+NOTE:
+
+Objective:
+Verify that decisions accepted through GSPARK and GCDS queries are displayed automatically as Decision under Decisions made in the application, and that they are shown in read-only or disabled mode.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A query should be available in GSPARK for <Study_1> to accept as a decision.
+5. A query should be available in GCDS for <Study_1> to accept as a decision.
+
+Expected Result:
+Decisions accepted through GSPARK and GCDS should appear automatically under Decisions made.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Verify the GSPARK and GCDS decisions are displayed.
+'Expected The decisions should be automatically retrieved from GSPARK and GCDS and should be visible in the Decisions made section.
+
+'Step Verify the mode in which the auto-displayed decisions are shown.
+'Expected The auto-displayed decisions should be shown in read-only or disabled mode, with no option to edit or remove them.
+1.3 Manual decisions
+1.3.1 Add Decision with Default Category
+NOTE:
+Objective:
+Verify that an authorized user is able to add a decision with the default category for a study and save it in the application, and that the saved decision is retained after a page refresh and a re-login.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+
+Expected Result:
+The decision should be added with the default category SDTM, saved, counted in Decisions made, and should remain with the same text, category and count after a page refresh and a re-login.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click Add decision in the Decisions made column.
+'Expected A new row should be added with an empty text box, a category dropdown defaulting to SDTM and an X to remove it.
+
+'Step Enter <Decision_1> in the text box and keep the default category SDTM.
+'Expected The text should be accepted and the category should remain SDTM.
+
+'Step Click Save notes.
+'Expected Notes should be saved successfully and the Save button should show Saved.
+
+'Step Verify the Decisions made column.
+'Expected The new decision should be displayed with category SDTM and the count should increase by 1.
+
+'Step Refresh the page and verify <Decision_1>.
+'Expected <Decision_1> should still be displayed with the same text, category and count.
+
+'Step Logout, login again using SSO for <User_1> and navigate to Build & Output > Delivery Package for <Study_1>.
+'Expected <Decision_1> should still be displayed with the same text, category and count.
+1.3.2 Remove Decision and Verify Persistence
+NOTE:
+Objective:
+Verify that an authorized user is able to manually remove the added decision for a study in the application, and that the removed decision does not reappear after the notes are saved and the page is refreshed.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A decision <Decision_1> should be added and saved in <Study_1>.
+
+Expected Result:
+The manually added decision should be removed, the Decisions made count should decrease by 1, and the decision should not reappear after saving and refreshing the page.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click the X on <Decision_1>.
+'Expected <Decision_1> should be removed from the column and the count should decrease by 1.
+
+'Step Click Save notes.
+'Expected Notes should be saved successfully and the Save button should show Saved.
+
+'Step Refresh the page.
+'Expected <Decision_1> should not be displayed and the count should remain decreased.
+1.3.3 Auto-Added Decisions are not Removable
+NOTE:
+
+Objective:
+Verify that decisions added automatically from GSPARK and GCDS queries cannot be removed by an authorized user from the Delivery Package page for a study in the application (to be confirmed with the team).
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A decision accepted through GSPARK and one accepted through GCDS should be automatically added and displayed in <Study_1>.
+
+Expected Result:
+The auto-added GSPARK and GCDS decisions should be non-removable, no option to remove or delete them should be available, and both decisions should remain displayed.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Locate the auto-added GSPARK decision and try to remove it from the Delivery Package page.
+'Expected No option to remove or delete the auto-added GSPARK decision should be available.
+
+'Step Locate the auto-added GCDS decision and try to remove it from the Delivery Package page.
+'Expected No option to remove or delete the auto-added GCDS decision should be available.
+1.4 Pending Items
+1.4.1 View Pending Items and Counters
+NOTE:
+Objective:
+Verify that an authorized user is able to view the pending items with correct counter details for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. At least one manual pending item should be added in <Study_1>.
+
+Expected Result:
+The locked Lead Review item and all manual pending items should be displayed with their category and status, and the Pending counter and the open items indicator should match the items listed.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review the Pending items column.
+'Expected The locked Lead Review item and all manual pending items should be displayed with their category and status.
+
+'Step Compare the Pending counter and the open items indicator with the items listed.
+'Expected The Pending counter should show completed/total including the locked item.
+The open items indicator should match the number of items that are not completed.
+1.4.2 Lead Review Locked Until Completed
+NOTE:
+Objective:
+Verify that the Lead Review pending item is locked until Lead Review is completed, and that its status changes automatically once Lead Review is completed for the study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should not be completed for <Study_1>.
+5. A user with Lead Review access should be available to complete Lead Review.
+
+Expected Result:
+The Lead Review item should be locked, with no manual option to complete or remove it, until Lead Review is completed, and should then be unlocked or marked complete automatically with the Pending counter and the open items indicator updated.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review the Lead Review pending item.
+'Expected The item should show a padlock, the message that package creation and the Analysis phase are blocked until Lead Review is complete, and the "X of Y domains reviewed" count.
+The item should have no X to remove it and no option to mark it complete.
+
+'Step Try to change its status or complete it from the Delivery Package page.
+'Expected No manual way to complete or remove the item should be available.
+
+'Step Complete Lead Review for all domains in the Review Workspace.
+'Expected Lead Review should be completed successfully.
+
+'Step Return to Build & Output > Delivery Package and review the Lead Review item.
+'Expected The item should be unlocked or marked complete, showing all domains reviewed.
+The Pending counter and the open items indicator should update.
+1.5 Future Implementation notes
+1.5.1 Add Future Implementation
+NOTE:
+Objective:
+Verify that an authorized user is able to add a future implementation for a study in the application with the default category and save it.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+
+Expected Result:
+The future implementation should be added with the default category Other, saved and counted in Future implementations.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click Add idea in the Future implementations column.
+'Expected A new row should be added with an empty text box, a category dropdown defaulting to Other and an X to remove it.
+
+'Step Enter <Idea_1> in the text box and keep the default category Other.
+'Expected The text should be accepted and the category should remain Other.
+
+'Step Click Save notes.
+'Expected Notes should be saved successfully and the Save button should show Saved.
+
+'Step Verify the Future implementations column.
+'Expected The new idea should be displayed with category Other and the count should increase by 1.
+1.5.2 Remove Future Implementation and Verify Persistence
+NOTE:
+Objective:
+Verify that an authorized user is able to remove the added future implementation for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A future implementation <Idea_1> should be added and saved in <Study_1>.
+
+Expected Result:
+The added future implementation should be removed, the Future implementations count should decrease by 1, and the idea should not reappear after saving and refreshing the page.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click the X on <Idea_1>.
+'Expected <Idea_1> should be removed and the count should decrease by 1.
+
+'Step Click Save notes.
+'Expected Notes should be saved successfully and the Save button should show Saved.
+
+'Step Refresh the page.
+'Expected <Idea_1> should not be displayed and the count should remain decreased.
+
+1.5.3 Future Implementations Do Not Block Generation
+NOTE:
+Objective:
+Verify that the addition of future implementation notes neither blocks the delivery package generation nor changes the Pending counter for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. Built domains should be available in <Study_1>.
+
+Expected Result:
+The Pending counter and the open items indicator should remain unchanged after a future implementation is added, and the delivery package should be generated without being blocked by the future implementation.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Note the Pending counter and the open items indicator.
+'Expected The values should be displayed.
+
+'Step Add a future implementation <Idea_1> and click Save notes.
+'Expected The idea should be saved and the Future implementations count should increase.
+
+'Step Verify the Pending counter and the open items indicator.
+'Expected The Pending counter and the open items indicator should remain unchanged.
+
+'Step Select a domain and an output format and click Generate Package.
+'Expected Generation should not be blocked by <Idea_1> and the package should be created.
+1.6 Specification  Version
+1.6.1 Version Buttons Disabled with Open Items
+NOTE:
+Objective:
+Verify that the Analysis phase and Major bump buttons are in disabled mode when the pending items are in open status.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. At least one pending item, including Lead Review, should be open in <Study_1>.
+
+Expected Result:
+A message should show the number of pending items still open, the Specification version should be displayed with its status, and the Analysis phase and Major bump buttons should be disabled with the version unchanged while pending items are open.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review the Specification version section.
+'Expected A message should show the number of pending items still open, including Lead Review, and that the version can be changed once there are none.
+
+'Step Review the Specification version display.
+'Expected The version should be displayed as major.minor.patch (e.g. v0.0.0) with the status label (e.g. Development) and the open/editable indication.
+
+'Step Review the version rules text below the version.
+'Expected The text should explain patch bumps on development save, minor bump on analysis phase and major bump on a major change with a reason.
+
+'Step Click Analysis phase and Major bump.
+'Expected Both buttons should be disabled and the version should not change.
+
+1.6.2 Analysis Phase Bump Version
+NOTE:
+Objective:
+Verify that the Analysis phase action changes the Specification version to v1.0.0 only when there are no pending items in open status for the study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. The Specification version should be a development version (e.g. v0.0.x).
+
+Expected Result:
+The Analysis phase action should change the Specification version from the development version to v1.0.0 after the new line name is entered and the analysis is confirmed, and the version should remain v1.0.0 after a page refresh.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Verify the Specification version section.
+'Expected The version should be a development version and the Analysis phase button should be enabled.
+
+'Step Click Analysis phase.
+'Expected A field to enter the new line name should be visible, and the buttons to confirm the analysis and to cancel should be displayed.
+
+'Step Select New Line as Analysis and click confirm analysis.
+'Expected The Specification version should be updated to v1.0.0 from v0.0.0 or a similar increment.
+
+'Step Refresh the page.
+'Expected The version should remain v1.0.0 or the updated value.
+1.6.3 Version Update
+NOTE:
+Objective:
+Verify that a major bump with a reason changes the Specification version to the next major version only (e.g. 1.0.0, 2.0.0) for a study in the application, and that the reason is recorded.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. The Specification version should be v1.0.0.
+
+Expected Result:
+The Specification version should move to the next major version only (e.g. v1.0.0 to v2.0.0), the new version should be retained after refresh, and the reason should be recorded.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click Major bump.
+'Expected A field to enter the reason should be displayed.
+
+'Step Enter the reason <Reason_1> and confirm.
+'Expected The Specification version should move to the next major version (e.g. v1.0.0 to v2.0.0).
+
+'Step Refresh the page and review the version and the log.
+'Expected The new version should be retained and the reason should be recorded.
+1.7 Package configuration and generation
+1.7.1 Domains and Formats of Delivery package Generation
+NOTE:
+Objective:
+Verify that the delivery package is generated with the selected domains and in the expected output formats (PARQUET, XPT and CSV), with Define-XML and programs as selected, for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. All in-scope variables should be approved by the reviewer.
+6. Domains should be built in <Study_1>.
+
+Expected Result:
+The delivery package should be generated in each selected output format (PARQUET, XPT and CSV) for the selected domains, shown as delivered in the Delivery Notes and available to download at the bottom of the page, and the downloaded package should contain only the selected domains and formats, with Define-XML and programs as selected, and match the Specification version.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review Package Configuration.
+'Expected Built domains should be displayed and the defaults should be PARQUET and XPT checked and CSV unchecked.
+
+'Step Select domain <Domain_1>, select CSV only and click Generate Package, then download and open the package.
+'Expected The package should be generated and only CSV files should be included.
+
+'Step Select domain <Domain_1>, select PARQUET only and click Generate Package, then download and open the package.
+'Expected The package should be generated and only PARQUET files should be included.
+
+'Step Select domain <Domain_1>, select XPT only and click Generate Package, then download and open the package.
+'Expected The package should be generated and only XPT files should be included.
+
+'Step Select domains <Domain_1> and <Domain_2>, keep PARQUET and XPT checked, and keep Include Define-XML and Include Programs (Python/SAS) checked.
+'Expected The selected domains and formats should be highlighted or checked as selected.
+
+'Step Click Generate Package.
+'Expected The generation status should show in progress and then completed with no error.
+The generated package should be shown as Package delivered in the Delivery Notes.
+The generated package should be available to download in the generated package section at the bottom of the page.
+
+'Step Download the package and open it.
+'Expected The package should contain only the selected domains, the selected formats, Define-XML and programs, and should match the Specification version.
+1.7.2 Blocked Delivery package Generation
+NOTE:
+Objective:
+Verify that the delivery package generation is blocked until the pending items are in open status, and is allowed after all pending items are closed, for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Domains should be built in <Study_1>.
+5. Lead Review should not be completed in <Study_1>.
+6. All in-scope variables should be approved by the reviewer.
+
+Expected Result:
+Delivery package generation should be blocked until all review items are completed and their status is closed, and the package should be generated successfully after they are closed.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Select a domain and an output format, and click Generate Package.
+'Expected Generation should be blocked with a message about the open pending items including Lead Review.
+
+'Step Complete Lead Review and close all manual pending items, then return to Delivery Package.
+'Expected The Pending counter should show all items closed and the open items indicator should be cleared.
+
+'Step Select a domain and an output format, and click Generate Package.
+'Expected The package should be generated successfully.
+1.7.3 Unapproved Variables
+NOTE:
+Objective:
+Verify that delivery package generation is blocked when in-scope variables are not yet approved by the reviewer, and is allowed only after a justification (waiver) is entered, with the waiver recorded in the decision log for the study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. Domains should be built in <Study_1>.
+6. Some in-scope variables should not be approved by the TA-head (cSDTM) reviewer.
+
+Expected Result:
+Generation should be blocked while variables are not approved and no justification is entered, the package should be generated once a justification (waiver) is entered, and the waiver should be recorded in the decision log.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Select a domain and an output format and review the Package Configuration section.
+'Expected A red banner should show the number of variables not yet approved with per-domain counts, and a justification (waiver) text box.
+
+'Step Click Generate Package without entering a justification.
+'Expected Generation should be blocked.
+
+'Step Enter the justification <Waiver_1> and click Generate Package.
+'Expected The package should be generated successfully.
+
+'Step Review the decision log for <Study_1>.
+'Expected The waiver <Waiver_1> should be recorded in the decision log.
+1.8 Editing Existing Delivery Notes
+NOTE:
+Objective:
+Verify that an authorized user can edit the text, category or status of a saved decision, pending item or future implementation for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A decision <Decision_1>, a pending item <Pending_1> and a future implementation <Idea_1> should be added and saved in <Study_1>.
+
+Expected Result:
+The text and category of saved items should be editable, for pending item also the status should be changeable, and the saved result should be consistent after refresh.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Click the text of <Decision_1> and try to change it, then click Save notes.
+'Expected The text should be updated and saved.
+
+'Step Change the category of <Decision_1> and click Save notes.
+'Expected The category should be updated and saved.
+
+'Step Change the text and category of <Pending_1> and <Idea_1> and click Save notes.
+'Expected The text and category should be updated and saved.
+
+'Step Change the status of <Pending_1> and click Save notes.
+'Expected The status should be changed and saved, and the Pending counter and the open items indicator should update.
+
+'Step Refresh the page and verify the items.
+'Expected The items should show the saved values consistently with the edits.
+1.9 Negative
+1.9.1 Unsupported Output Formats
+NOTE:
+Objective:
+Verify that the delivery package cannot be generated in any output format other than PARQUET, XPT and CSV, and that generation is blocked when no output format is selected, for a study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. Lead Review should be completed and all pending items closed in <Study_1>.
+5. All in-scope variables should be approved by the reviewer.
+6. Domains should be built in <Study_1>.
+7. A way to submit an unsupported format <Format_1> (e.g. a format other than PARQUET, XPT and CSV) should be available, if possible in the test environment.
+
+Expected Result:
+Only PARQUET, XPT and CSV should be available as output formats, no unsupported format should be accepted, generation should be blocked when no output format is selected, and no package should be created in these cases.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Review the Output formats options in Package Configuration.
+'Expected Only PARQUET, XPT and CSV should be available, and no other output format should be available to select or enter.
+
+'Step Select a domain, deselect all output formats and click Generate Package.
+'Expected Generation should be blocked and not started, and no package should be created.
+
+'Step Verify the delivery notes and the package section at the bottom of the page.
+'Expected No new package should be shown as delivered or available for download.
+1.9.2 Decision Removal by Different User
+NOTE:
+Objective:
+Verify an authorized user can remove a decision or a future implementation that was added by a different authorized user for the same study in the application.
+
+Requirement ID:
+SDTM-181
+
+Test-Step/Pre-Requisite:
+1. <User_1> should have access to <App_1> (SDTM Studio) as an authorized SDTM Programmer user.
+2. <Study_1> should be assigned to <User_1> and available in <App_1>.
+3. Build & Output > Delivery Package page should be available for <Study_1>.
+4. A second authorized user <User_2> should have access to <App_1> and <Study_1> should be assigned to <User_2>.
+5. <User_1> should add and save a decision <Decision_1> and a future implementation <Idea_1> in <Study_1>.
+
+Expected Result:
+The removal of items added by a different user should be allowed or blocked as defined for the application (to be confirmed with the team), the result should be consistent after refresh, and the counts should be correct.
+
+Test Steps:
+'Step Login to <App_1> using SSO for <User_1>. Open <Study_1> and navigate to Build & Output > Delivery Package.
+'Expected <User_1> should be successfully logged in and the Delivery Package page should be displayed.
+
+'Step Login to <App_1> using SSO for <User_2> and navigate to Build & Output > Delivery Package for <Study_1>.
+'Expected <User_2> should be successfully logged in and the Delivery Package page should be displayed with <Decision_1> and <Idea_1> visible.
+
+'Step Click the X on <Decision_1>, which was added by <User_1>, and click Save notes.
+'Expected The removal should be allowed or blocked as defined (to be confirmed), with a clear message if blocked.
+
+'Step Click the X on <Idea_1>, which was added by <User_1>, and click Save notes.
+'Expected The removal should be allowed or blocked as defined (to be confirmed), with a clear message if blocked.
+
+'Step Login as <User_1>, navigate to Build & Output > Delivery Package for <Study_1> and verify the Decisions made and Future implementations columns.
+'Expected The items should be displayed or not displayed consistently with what was allowed for <User_2>, and the counts should be correct.
